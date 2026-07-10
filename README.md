@@ -107,6 +107,108 @@ AI-with-Calculator-Tool/
 
 ---
 
+
+🏗️ Architecture
+
+                               +----------------------+
+                               |        User          |
+                               +----------+-----------+
+                                          |
+                                          v
+                              +------------------------+
+                              |     Streamlit UI       |
+                              +-----------+------------+
+                                          |
+                                          v
+                              +------------------------+
+                              |    app.py (ask_ai)     |
+                              +-----------+------------+
+                                          |
+                                          v
+                              +------------------------+
+                              |   Groq LLM (Llama 3.3) |
+                              |  Function Calling API  |
+                              +-----+-------------+----+
+                                    |             |
+                           No Tool  |             | Tool Required
+                                    |             |
+                                    v             v
+                           +---------------+   +----------------------+
+                           | Direct Answer |   | calculator.py        |
+                           |               |   | calculate() Function |
+                           +-------+-------+   +----------+-----------+
+                                   |                      |
+                                   |                      v
+                                   |            +----------------------+
+                                   |            | Mathematical Result  |
+                                   |            +----------+-----------+
+                                   |                      |
+                                   +----------------------+
+                                          |
+                                          v
+                              +------------------------+
+                              |  Final LLM Response    |
+                              +-----------+------------+
+                                          |
+                                          v
+                                    +-----------+
+                                    |   User    |
+                                    +-----------+
+
+📌 Function Calling Workflow
+User Question
+      │
+      ▼
+Send Prompt + Tool Definition
+      │
+      ▼
+Groq LLM
+      │
+      ├───────────────► No Tool Needed
+      │                     │
+      │                     ▼
+      │              Direct Response
+      │
+      ▼
+Tool Required
+      │
+      ▼
+calculator.py
+      │
+      ▼
+Execute calculate()
+      │
+      ▼
+Return Result
+      │
+      ▼
+Send Result Back to LLM
+      │
+      ▼
+Generate Natural Language Response
+      │
+      ▼
+User
+
+📂 sequence diagram
+
+User          Streamlit        Groq LLM        Calculator
+ |                |                |                |
+ |--Question----->|                |                |
+ |                |----Prompt----->|                |
+ |                |                |                |
+ |                |<--Tool Call----|                |
+ |                |                |                |
+ |                |--------------->| calculate()    |
+ |                |                |--------------->|
+ |                |                |<---------------|
+ |                |----Result----->|                |
+ |                |<---Answer------|                |
+ |<-----Answer----|                |                |
+
+
 ## 👨‍💻 About Me
 
 I'm **Asif Ahmad**, a Software Engineer with 8+ years of experience in Python, FastAPI, Microservices, Data Engineering, and Generative AI. I'm actively building real-world AI projects to deepen my expertise in LLMs, RAG, AI Agents, LangChain, LangGraph, and Agentic AI systems while sharing my learning journey through hands-on implementations.
+
+
