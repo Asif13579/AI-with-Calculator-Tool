@@ -156,6 +156,7 @@ AI-with-Calculator-Tool/
                                     +-----------+
 
 📌 Function Calling Workflow
+
 User Question
       │
       ▼
@@ -189,22 +190,6 @@ Generate Natural Language Response
       │
       ▼
 User
-
-📂 sequence diagram
-
-User          Streamlit        Groq LLM        Calculator
- |                |                |                |
- |--Question----->|                |                |
- |                |----Prompt----->|                |
- |                |                |                |
- |                |<--Tool Call----|                |
- |                |                |                |
- |                |--------------->| calculate()    |
- |                |                |--------------->|
- |                |                |<---------------|
- |                |----Result----->|                |
- |                |<---Answer------|                |
- |<-----Answer----|                |                |
 
 
 ## 👨‍💻 About Me
