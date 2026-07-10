@@ -155,42 +155,6 @@ AI-with-Calculator-Tool/
                                     |   User    |
                                     +-----------+
 
-📌 Function Calling Workflow
-
-User Question
-      │
-      ▼
-Send Prompt + Tool Definition
-      │
-      ▼
-Groq LLM
-      │
-      ├───────────────► No Tool Needed
-      │                     │
-      │                     ▼
-      │              Direct Response
-      │
-      ▼
-Tool Required
-      │
-      ▼
-calculator.py
-      │
-      ▼
-Execute calculate()
-      │
-      ▼
-Return Result
-      │
-      ▼
-Send Result Back to LLM
-      │
-      ▼
-Generate Natural Language Response
-      │
-      ▼
-User
-
 
 ## 👨‍💻 About Me
 
